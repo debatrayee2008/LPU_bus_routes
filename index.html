@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- 1. Banner: title and the current time -->
   <header class="banner">
     <div class="banner-inner">
       <div>
@@ -27,23 +26,18 @@
       <a href="https://www.lpu.in/student-services/transport.php" target="_blank" rel="noopener">Official transport page</a>
     </p>
 
-    <!-- 2. Type a stop, or choose one from the drop-down, then see the buses -->
     <section class="card" id="finder">
       <h2>Find your bus</h2>
       <div class="field">
-        <!-- list="stop-names" connects the box to the suggestions at the bottom of the page -->
         <input id="where" list="stop-names" type="search" autocomplete="off"
                placeholder="Type your stop, e.g. Curo Mall" aria-label="Your stop" oninput="showBuses()">
         <button type="button" onclick="showBuses()">Show buses</button>
       </div>
-      <!-- A drop-down list of every stop, grouped by area. script.js fills it in. -->
       <label class="sub" for="stop-select">Or choose a stop from the list</label>
       <select id="stop-select" onchange="chooseFromSelect()"></select>
       <div id="result"></div>
     </section>
 
-    <!-- 3. The map. An iframe is a window onto another web page; here it shows Google Maps.
-         script.js sets the iframe's address (src) so it follows the stop you pick. -->
     <section class="card" id="mapcard">
       <h2>Map</h2>
       <iframe id="map" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
