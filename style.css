@@ -1,12 +1,4 @@
-/* ==========================================================
-   LPU BUS ROUTES: style.css
-   One property per line. Parts:
-   1. Colours   2. Page   3. Cards and the search box
-   4. Bus cards 5. Drop-down and chips   6. Map   7. Phones
-   ========================================================== */
 
-
-/* ===== 1. COLOURS (light and dark) ===== */
 
 :root {
   --bg: #f3f4f8;
@@ -37,7 +29,7 @@
 }
 
 
-/* ===== 2. PAGE ===== */
+
 
 * {
   box-sizing: border-box;
@@ -96,7 +88,7 @@ a {
   max-width: 44ch;
 }
 
-/* "Now: 3:42 PM" in the banner */
+
 .now {
   background: rgba(255, 255, 255, 0.14);
   padding: 6px 14px;
@@ -105,7 +97,7 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* The content slides up over the banner */
+
 .page {
   max-width: 760px;
   margin: -38px auto 0;
@@ -125,7 +117,7 @@ a {
 }
 
 
-/* ===== 3. CARDS AND THE SEARCH BOX ===== */
+
 
 .card {
   background: var(--card);
@@ -141,7 +133,7 @@ h2 {
   font-size: 1.15rem;
 }
 
-/* Grey helper text */
+
 .sub {
   color: var(--mute);
   font-size: 0.85rem;
@@ -153,7 +145,7 @@ h2 {
   padding: 8px 0 0;
 }
 
-/* The stop box and its button, side by side */
+
 .field {
   display: flex;
   gap: 8px;
@@ -191,7 +183,7 @@ input[type=search]:focus {
 }
 
 
-/* ===== 4. BUS CARDS ===== */
+
 
 .bus {
   margin-top: 12px;
@@ -200,13 +192,13 @@ input[type=search]:focus {
   border-radius: 14px;
 }
 
-/* The soonest bus is highlighted */
+
 .bus.best {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-/* Top row: dot, route name, countdown */
+
 .top {
   display: flex;
   align-items: center;
@@ -226,7 +218,7 @@ input[type=search]:focus {
   font-variant-numeric: tabular-nums;
 }
 
-/* The wording used when no bus is left today */
+
 .eta b.small {
   font-size: 1rem;
 }
@@ -239,7 +231,7 @@ input[type=search]:focus {
   color: var(--accent);
 }
 
-/* Bottom row: last bus and the all-times list */
+
 .foot {
   margin-top: 10px;
   padding-top: 10px;
@@ -268,28 +260,26 @@ summary {
   font-variant-numeric: tabular-nums;
 }
 
-/* The next bus time is blue */
+
 .t.next {
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
 }
 
-/* Times that have already gone are faded */
+
 .t.past {
   opacity: 0.4;
 }
 
 
-/* ===== 5. THE DROP-DOWN AND THE CHIPS ===== */
 
-/* The label above the drop-down */
 label.sub {
   display: block;
   margin-top: 14px;
 }
 
-/* The drop-down list of stops */
+
 select {
   width: 100%;
   margin-top: 6px;
@@ -307,7 +297,7 @@ select:focus {
   border-color: var(--accent);
 }
 
-/* Small stop buttons, used in the "Did you mean" list */
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -328,7 +318,7 @@ select:focus {
 }
 
 
-/* ===== 6. THE MAP ===== */
+
 
 #map {
   display: block;
@@ -339,7 +329,7 @@ select:focus {
   background: var(--bg);
 }
 
-/* The caption and the "Open in Google Maps" link under the map */
+
 .map-foot {
   display: flex;
   flex-wrap: wrap;
@@ -358,7 +348,7 @@ select:focus {
 }
 
 
-/* ===== 7. PHONES ===== */
+
 
 @media (max-width: 520px) {
 
