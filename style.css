@@ -1,0 +1,373 @@
+/* ==========================================================
+   LPU BUS ROUTES: style.css
+   One property per line. Parts:
+   1. Colours   2. Page   3. Cards and the search box
+   4. Bus cards 5. Drop-down and chips   6. Map   7. Phones
+   ========================================================== */
+
+
+/* ===== 1. COLOURS (light and dark) ===== */
+
+:root {
+  --bg: #f3f4f8;
+  --card: #ffffff;
+  --ink: #1a2033;
+  --mute: #66708a;
+  --line: #e3e6ee;
+  --accent: #2563eb;
+  --accent-soft: #e8efff;
+  --shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 8px 24px rgba(20, 30, 60, 0.06);
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151c;
+    --card: #1c212c;
+    --ink: #eceff6;
+    --mute: #9aa4bb;
+    --line: #2b3342;
+    --accent: #7aa7ff;
+    --accent-soft: #23304f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+}
+
+
+/* ===== 2. PAGE ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+}
+
+.banner {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+  color: #ffffff;
+  padding: 26px 20px 60px;
+}
+
+.banner-inner {
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+.banner p {
+  margin: 4px 0 0;
+  opacity: 0.88;
+  max-width: 44ch;
+}
+
+/* "Now: 3:42 PM" in the banner */
+.now {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The content slides up over the banner */
+.page {
+  max-width: 760px;
+  margin: -38px auto 0;
+  padding: 0 20px 48px;
+}
+
+.notice {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: var(--mute);
+  box-shadow: var(--shadow);
+}
+
+
+/* ===== 3. CARDS AND THE SEARCH BOX ===== */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+/* Grey helper text */
+.sub {
+  color: var(--mute);
+  font-size: 0.85rem;
+  margin-top: 3px;
+}
+
+.empty {
+  color: var(--mute);
+  padding: 8px 0 0;
+}
+
+/* The stop box and its button, side by side */
+.field {
+  display: flex;
+  gap: 8px;
+}
+
+input[type=search] {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+}
+
+input[type=search]:focus {
+  border-color: var(--accent);
+}
+
+.field button {
+  background: var(--accent);
+  color: #ffffff;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+
+
+/* ===== 4. BUS CARDS ===== */
+
+.bus {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+
+/* The soonest bus is highlighted */
+.bus.best {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Top row: dot, route name, countdown */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eta {
+  margin-left: auto;
+  text-align: right;
+}
+
+.eta b {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The wording used when no bus is left today */
+.eta b.small {
+  font-size: 1rem;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* Bottom row: last bus and the all-times list */
+.foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+summary {
+  margin-top: 6px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.t {
+  padding: 3px 9px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The next bus time is blue */
+.t.next {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Times that have already gone are faded */
+.t.past {
+  opacity: 0.4;
+}
+
+
+/* ===== 5. THE DROP-DOWN AND THE CHIPS ===== */
+
+/* The label above the drop-down */
+label.sub {
+  display: block;
+  margin-top: 14px;
+}
+
+/* The drop-down list of stops */
+select {
+  width: 100%;
+  margin-top: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Small stop buttons, used in the "Did you mean" list */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 0.85rem;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+
+/* ===== 6. THE MAP ===== */
+
+#map {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+/* The caption and the "Open in Google Maps" link under the map */
+.map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.map-foot .sub {
+  margin-top: 0;
+}
+
+.map-foot a {
+  font-size: 0.88rem;
+}
+
+
+/* ===== 7. PHONES ===== */
+
+@media (max-width: 520px) {
+
+  .banner h1 {
+    font-size: 1.5rem;
+  }
+
+  .field button {
+    padding: 0 14px;
+  }
+}
+
